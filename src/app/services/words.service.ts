@@ -77,10 +77,12 @@ export class WordService {
 
   /**
    * GET /mouseion/words
-   * @returns all words in the deck id
+   * @returns all words in the database
    */
   getWordsInDeck(): Observable<ApiResponse<WordResponseDto[]>> {
-      return this.apiService.get<WordResponseDto[]>('words/deck/${deckId}').pipe(
+      // TODO: this name should really be changed because it doesn't get words from a deck,
+      // but rather all existing words.
+      return this.apiService.get<WordResponseDto[]>('words').pipe(
           tap(result => this._words.set(result.data))
       );
   }
@@ -88,7 +90,7 @@ export class WordService {
 
   /**
    * PUT /mouseion/words/{id}
-   * @returns the updated word
+   * @returns the updated word.
    */
   updateWord(id: number, dto: UpdateWordDto): Observable<ApiResponse<WordResponseDto>> {
       return this.apiService.put<WordResponseDto>(`words/${id})`, dto).pipe(
