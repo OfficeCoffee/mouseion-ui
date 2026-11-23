@@ -77,12 +77,10 @@ export class WordService {
 
   /**
    * GET /mouseion/words
-   * @returns all words in the database
+   * @returns all words in the deck id
    */
   getWordsInDeck(): Observable<ApiResponse<WordResponseDto[]>> {
-      // TODO: this name should really be changed because it doesn't get words from a deck,
-      // but rather all existing words.
-      return this.apiService.get<WordResponseDto[]>('words').pipe(
+      return this.apiService.get<WordResponseDto[]>('words/deck/${deckId}').pipe(
           tap(result => this._words.set(result.data))
       );
   }
