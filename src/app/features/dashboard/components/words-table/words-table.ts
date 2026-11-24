@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { WordDto } from '../../../../shared/models/backend-dtos.interface';
 import { WordService } from '../../../../services/words.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
 @Component({
@@ -24,30 +25,3 @@ export class WordsTable {
     { initialValue: [] }
   );
 }
-
-
-// @Component({
-//   imports: [],
-//   selector: 'app-words-table',
-//   styleUrl: './words-table.scss',
-//   templateUrl: './words-table.html',
-// })
-// export class WordsTable implements OnInit{
-//   private readonly destroyRef = inject(DestroyRef)
-//   private readonly wordService = inject(WordService);
-//   readonly wordSignal = signal<WordDto[]>([]);
-
-//   ngOnInit(): void {
-//     this.loadWords();
-//   }
-
-//   private loadWords(): void{
-//     this.wordService
-//     .getTenWordsByDate()
-//     .pipe(takeUntilDestroyed(this.destroyRef))
-//     .subscribe({
-//       next: words => {
-//         this.wordSignal.set([...words])
-//       }
-//     })
-//   }
