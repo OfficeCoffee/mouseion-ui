@@ -1,7 +1,3 @@
-//TODO make comment
-/**
- * 
- */
 import { Injectable, signal } from '@angular/core';
 import { Observable, of, tap } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -51,15 +47,19 @@ export class WordService {
    * GET /mouseion/words/name/{name}
    * @returns the word associated with the passed in name
    */
-  getWordByName(name: string): Observable<WordDto[]> {
-      return this.apiService.get<WordDto[]>(`words/name/${name}`).pipe(
-        map(response => response.data),
-        catchError(error => {
-          console.error('API call failed, using mock data:', error);
-          return of(this.getMockWord());
-        })
-      );
-    }
+  getWordByName(name: string): Observable<WordDto> {
+    return this.apiService.get<WordDto>(`words/name/${name}`).pipe(
+      map(response => response.data), // Backend DTOs are already in the correct format
+      catchError(error => {
+        console.error('API call failed, using mock data:', error);
+        const word = this.getMockWord().find(s => s.word === name);
+        if (!word) {
+          throw new Error(`Word with name ${name} not found`);
+        }
+        return of(word);
+      })
+    );
+  }
 
   /**
    * GET /mouseion/words/recent
@@ -101,41 +101,27 @@ export class WordService {
   }
 
   /**
-   * MOCK: Delete when done.
-   * Words are created through the deck service.
-   */
-  createMockWord(dto: CreateWordDto): void {
-      const newWord: WordResponseDto = {
-          ...dto,
-
-          id: Date.now(),
-          dateAdded: new Date().toISOString()
-      };
-      this._words.update(list => [...list, newWord]);
-  }
-
-  /**
    * Get mock word for fallback
    */
   private getMockWord(): WordDto[] {
     return [
       {
         wordId: 1,
-        word: "Gaiety",
+        word: "MOCK: Gaiety",
         origin: "Getting lunch with Sara 09/16",
         definition: "The state of being joyous, vivacious, or cheerful.",
         dateAdded: new Date('2023-01-01').toISOString(),
       },
       {
         wordId: 2,
-        word: "Harangue",
+        word: "MOCK: Harangue",
         origin: null,
         definition: "A long, passionate, and vehement speech, especially one delivered before a public gathering.",
         dateAdded: new Date('2023-01-01').toISOString(),
       },
       {
         wordId: 3,
-        word: "Travail",
+        word: "MOCK: Travail",
         origin: "From book title",
         definition: "Pain, anguish or suffering resulting from mental or physical hardship.",
         dateAdded: new Date('2023-01-01').toISOString(),
