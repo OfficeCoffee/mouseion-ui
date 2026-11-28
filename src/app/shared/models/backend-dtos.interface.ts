@@ -6,15 +6,26 @@
 
 // --- Deck ----------------------------------------
 
-export interface DeckDto {
+export interface DecksDto {
     deckId: number;
     deckName: string;
-    dateAdded: Date;
+    dateAdded: String;
 }
 
-export interface DeckRequestDto {
+export interface AddWordToDeckDto{
+    word: string;
+    origin: string;
+    Definition: string;
+    deckId: number;
+}
+
+export interface DecksPutPostDto {
     deckName: string;
 }
+
+
+// public record DeckWordDto(@NotNull Integer deckId, @NotNull Integer wordId) {}
+
 
 // --- Words -----------------------------------------
 
@@ -43,7 +54,7 @@ export interface WordResponseDto extends CreateWordDto {
 
 // --- WordsDeck -----------------------------------------
 
-export interface WordDeckDto {
+export interface DeckWordDto {
     deckId: number;
     wordId: number;
 }
