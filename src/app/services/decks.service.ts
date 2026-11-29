@@ -4,7 +4,6 @@ import { AddWordToDeckDto, DecksDto, DecksPutPostDto, WordInDeckDto } from "../s
 import { catchError, map, Observable, throwError } from "rxjs";
 import { HttpErrorResponse } from "@angular/common/http";
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -99,6 +98,6 @@ export class DecksService {
             console.error(`deleteWordFromDeck failed with deck id ${deckId} and word id ${wordId}:`, error);
             return throwError(() => error);
         })
-    )
+    );
   }
 }
