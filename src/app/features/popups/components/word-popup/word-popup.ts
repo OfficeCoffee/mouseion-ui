@@ -1,8 +1,9 @@
-import { Component, model, input, output, linkedSignal, computed, inject, effect } from '@angular/core';
+import { Component, model, input, output, linkedSignal, computed, inject, effect, signal } from '@angular/core';
 import { Mode, PopupService } from '../../../../services/popup.service';
 import { WordDto } from '../../../../shared/models/backend-dtos.interface';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { WordService } from '../../../../services/words.service';
+import { DecksService } from '../../../../services/decks.service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -13,8 +14,11 @@ import { WordService } from '../../../../services/words.service';
 export class Popup {
   private popup = inject(PopupService);
   private wordService = inject(WordService);
+  private deckService = inject(DecksService);
 
   private fb = inject(FormBuilder);
+  
+  saving = signal(false);
 
   form = this.fb.nonNullable.group({
     word: ['', Validators.required],
@@ -44,9 +48,14 @@ export class Popup {
     });
   }
 
-  private buildWord(){
+  private buildWordToAdd(){
     const rawWord = this.form.getRawValue();
-    return { ...rawWord, origin: rawWord.origin.trim() || null };
+    return { ...rawWord, origin: rawWord.origin.trim(), definition: rawWord.definition.trim(), deckId: 1}; //Setting deckId to 1 because we don't have deck logic.
+  }
+
+  private buildWordToUpdate(){
+    const rawWord = this.form.getRawValue();
+    return { ...rawWord, origin: rawWord.origin.trim(), definition: rawWord.definition.trim()};
   }
 
   close() {
@@ -59,26 +68,26 @@ export class Popup {
   }
 
   add() {
-    console.log("hit add! 1")
+    console.log("hit 1!")
     if(this.form.invalid) return;
 
-    //this.deckService.addWord(this.buildValues()).subscribe(() => this.popup.close));
-
-
-    // TODO: Call add word from deck service when that is created
-    // that requires the AddWordToDeckDto from the api repo
-    console.log("hit add! 2")
-    this.popup.close();
+    this.saving.set(true);
+    this.deckService.addWordToDeck(this.buildWordToAdd()).subscribe({
+      next: () => this.popup.close,
+      error: () => this.saving.set(false),
+    })
   }
 
   update(){
-    console.log("hit update 1!")
-    const originalWord = this.wordDto();
+    const original = this.wordDto();
     
-    if(this.form.invalid || !originalWord) return;
+    if (this.form.invalid || !original) return;
 
-    // Update the word using updateWord() from words service.
-    console.log("hit update 2!")
-    this.popup.close();
+    this.saving.set(true);
+
+    this.wordService.updateWord(original.wordId, this.buildWordToUpdate()).subscribe({
+      next: () => this.popup.close(),
+      error: () => this.saving.set(false),
+    });
   }
 }
