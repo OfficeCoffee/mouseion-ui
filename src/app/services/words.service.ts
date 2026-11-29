@@ -111,7 +111,6 @@ export class WordService {
       {
         wordId: 2,
         word: "MOCK: Harangue",
-        origin: null,
         definition: "A long, passionate, and vehement speech, especially one delivered before a public gathering.",
         dateAdded: new Date('2023-01-01').toISOString(),
       },
