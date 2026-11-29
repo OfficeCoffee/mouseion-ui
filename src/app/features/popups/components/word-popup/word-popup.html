@@ -14,7 +14,7 @@
         }
     </div>
     
-    <div class="content">
+    <div class="content" [formGroup]="form">
         <div class="row">
             <div class="field">
                 <span>Word</span>
@@ -31,7 +31,7 @@
                     type="text"
                     aria-label="Insert origin"
                     placeholder="Input Origin"
-                    formControlName="word"
+                    formControlName="origin"
                 />
             </div>
         </div>
@@ -39,7 +39,7 @@
             <span>Definition</span>
             <textarea 
                 placeholder="Input Definition"
-                formControlName="word"
+                formControlName="definition"
             ></textarea>
         </div>
     </div>
