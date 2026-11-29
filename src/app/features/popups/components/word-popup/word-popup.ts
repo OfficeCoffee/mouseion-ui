@@ -59,6 +59,7 @@ export class Popup {
   }
 
   add() {
+    console.log("hit add! 1")
     if(this.form.invalid) return;
 
     //this.deckService.addWord(this.buildValues()).subscribe(() => this.popup.close));
@@ -66,17 +67,18 @@ export class Popup {
 
     // TODO: Call add word from deck service when that is created
     // that requires the AddWordToDeckDto from the api repo
-    console.log("hit add!")
+    console.log("hit add! 2")
     this.popup.close();
   }
 
   update(){
+    console.log("hit update 1!")
     const originalWord = this.wordDto();
     
     if(this.form.invalid || !originalWord) return;
 
     // Update the word using updateWord() from words service.
-    console.log("hit update!")
+    console.log("hit update 2!")
     this.popup.close();
   }
 }
