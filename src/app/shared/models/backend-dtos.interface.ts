@@ -14,7 +14,7 @@ export interface DecksDto {
 
 export interface AddWordToDeckDto{
     word: string;
-    origin: string;
+    origin?: string;
     Definition: string;
     deckId: number;
 }
@@ -29,7 +29,7 @@ export interface DeckRequestDto {
 
 export interface AddWordToDeckDto {
     word: string;
-    origin: string | null;
+    origin?: string;
     definition: string;
     deckId: number;
 }
@@ -39,14 +39,14 @@ export interface AddWordToDeckDto {
 export interface WordDto {
     wordId: number;
     word: string;
-    origin: string | null;
+    origin?: string;
     definition: string;
     dateAdded: string;
 }
 
 export interface CreateWordDto {
     raw_word: string;
-    origin: string | null;
+    origin?: string;
     definition: string;
 }
 
@@ -68,7 +68,7 @@ export interface DeckWordDto {
 
 export interface AddWordToDeckDto {
     word: string;
-    origin: string | null;
+    origin?: string;
     definition: string;
     deckId: number;
 }
