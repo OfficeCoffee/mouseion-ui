@@ -1,6 +1,7 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { WordDto, WordResponseDto } from '../../shared/models/backend-dtos.interface';
 import { WordStore } from '../../services/stores/word.store';
+import { PopupService } from '../../services/popup.service';
 
 @Component({
   imports: [],
@@ -11,6 +12,9 @@ import { WordStore } from '../../services/stores/word.store';
 export class WordCard {
   private store = inject(WordStore);
   readonly word = input.required<WordDto>();
+  
+  popup = inject(PopupService);
+
   deleting = signal(false);
 
   delete() {
