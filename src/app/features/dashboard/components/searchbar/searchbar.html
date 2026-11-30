@@ -6,11 +6,12 @@
 
     <div class="searchbar">
         <input
+            #searchInput
             type="text"
             placeholder="Search"
         >
         <button class="search-button"
-            onclick="temp"
+            (click)="search(searchInput.value)"
         >
         Search
         </button>

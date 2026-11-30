@@ -8,4 +8,7 @@ import { Component } from '@angular/core';
 })
 export class Searchbar {
   searchResult: string = "";
+  search(textInSearchbar: string) {
+    this.searchResult = textInSearchbar;
+  }
 }
