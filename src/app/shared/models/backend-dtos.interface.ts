@@ -9,7 +9,7 @@
 export interface DeckDto {
     deckId: number;
     deckName: string;
-    dateAdded: string;
+    dateAdded: Date;
 }
 
 export interface DeckRequestDto {
