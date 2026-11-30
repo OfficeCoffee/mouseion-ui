@@ -21,6 +21,6 @@ export class PopupService {
     }
 
     setMode(mode: Mode) {
-        this._state.set({mode})
+        this._state.update(s => (s ? {...s, mode } : s));
     }
 }
