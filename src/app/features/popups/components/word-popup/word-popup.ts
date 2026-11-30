@@ -4,6 +4,7 @@ import { WordDto } from '../../../../shared/models/backend-dtos.interface';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { WordService } from '../../../../services/words.service';
 import { DecksService } from '../../../../services/decks.service';
+import { WordStore } from '../../../../services/stores/word.store';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -15,6 +16,7 @@ export class Popup {
   private popup = inject(PopupService);
   private wordService = inject(WordService);
   private deckService = inject(DecksService);
+  private store = inject(WordStore);
 
   private fb = inject(FormBuilder);
   
@@ -68,24 +70,28 @@ export class Popup {
   }
 
   add() {
-    console.log("hit 1!")
     if(this.form.invalid) return;
 
     this.saving.set(true);
     this.deckService.addWordToDeck(this.buildWordToAdd()).subscribe({
-      next: () => this.popup.close,
+      next: () => {
+        console.log("hit 2");
+        this.store.loadAllWords();
+        this.popup.close();
+      },
       error: () => this.saving.set(false),
-    })
+    });
   }
 
   update(){
     const original = this.wordDto();
+    console.log(original)
     
     if (this.form.invalid || !original) return;
 
     this.saving.set(true);
 
-    this.wordService.updateWord(original.wordId, this.buildWordToUpdate()).subscribe({
+    this.store.updateWord(original.wordId, this.buildWordToUpdate()).subscribe({
       next: () => this.popup.close(),
       error: () => this.saving.set(false),
     });

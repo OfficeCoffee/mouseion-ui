@@ -1,8 +1,9 @@
 import { Injectable, signal } from '@angular/core';
-import { Observable, of, tap } from 'rxjs';
+import { Observable, of, tap, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { ApiService, ApiResponse } from './api.service';
 import { WordDto, CreateWordDto, UpdateWordDto, WordResponseDto } from '../shared/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -87,13 +88,12 @@ export class WordService {
    * @returns the updated word
    */
   updateWord(id: number, dto: UpdateWordDto): Observable<ApiResponse<WordResponseDto>> {
-      return this.apiService.put<WordResponseDto>(`words/${id})`, dto).pipe(
-          tap(result =>
-              this._words.update(list => 
-                  list.map(word => (word.id === id ? result.data : word))
-              )
-          )
-      );
+    return this.apiService.put<WordResponseDto>(`words/${id}`, dto).pipe(
+      catchError((error: HttpErrorResponse) => {
+        console.error(`updateWord failed: `, error);
+        return throwError(() => error);
+      })
+    );
   }
 
   /**
