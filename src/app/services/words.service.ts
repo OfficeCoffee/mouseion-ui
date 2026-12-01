@@ -100,21 +100,6 @@ export class WordService {
       );
   }
 
-  //TODO should this be deleted
-  /**
-   * MOCK: Delete when done.
-   * Words are created through the deck service.
-   */
-  createMockWord(dto: CreateWordDto): void {
-      const newWord: WordResponseDto = {
-          ...dto,
-
-          id: Date.now(),
-          dateAdded: new Date().toISOString()
-      };
-      this._words.update(list => [...list, newWord]);
-  }
-
   /**
    * Get mock word for fallback
    */
