@@ -12,8 +12,15 @@ export class WordStore{
     private readonly _words = signal<WordDto[]>([]);
     readonly words = this._words.asReadonly();
 
+    private readonly _searchedWord = signal<WordDto[]>([]);
+    readonly searchedWords = this._searchedWord.asReadonly();
+
     loadAllWords(){
         this.wordApi.getAllWords().subscribe(list => this._words.set(list));
+    }
+
+    loadSearchedWords(word: string){
+        this.wordApi.getWordByName(word).subscribe(list => this._searchedWord.set(list));
     }
 
     updateWord(wordId: number, updateWordDto: UpdateWordDto) {
