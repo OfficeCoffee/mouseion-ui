@@ -5,9 +5,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { WordService } from '../../../../services/words.service';
 import { DecksService } from '../../../../services/decks.service';
 import { WordStore } from '../../../../services/stores/word.store';
+import { CdkDrag } from '@angular/cdk/drag-drop';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CdkDrag],
   selector: 'app-popup',
   styleUrl: './word-popup.scss',
   templateUrl: './word-popup.html',
