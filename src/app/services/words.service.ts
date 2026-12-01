@@ -1,7 +1,3 @@
-//TODO make comment
-/**
- * 
- */
 import { Injectable, signal } from '@angular/core';
 import { Observable, of, tap } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -80,7 +76,7 @@ export class WordService {
   }
 
   /**
-   * GET /mouseion/words
+   * GET /mouseion/words/deck/{deckId}
    * @returns all words in the deck id
    */
   getWordsInDeck(): Observable<ApiResponse<WordResponseDto[]>> {
@@ -104,6 +100,7 @@ export class WordService {
       );
   }
 
+  //TODO should this be deleted
   /**
    * MOCK: Delete when done.
    * Words are created through the deck service.

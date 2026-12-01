@@ -38,7 +38,7 @@ export type UpdateWordDto = CreateWordDto;
 
 export interface WordResponseDto extends CreateWordDto {
     id: number;
-    dateAdded: string; // ISO string?
+    dateAdded: string;
 }
 
 // --- WordsDeck -----------------------------------------

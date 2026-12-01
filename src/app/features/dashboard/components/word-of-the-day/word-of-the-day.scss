@@ -35,8 +35,6 @@
     display: grid;
     grid-template-rows: 1fr 1fr;
     padding: 15px;
-    // border: 2.5px solid #4169E1;
-    // background: #ADD8E6;
     align-items: center;
     justify-content: center;
     border-radius: 20px; //Rounds the edges
@@ -49,7 +47,6 @@
     p {
         font-family: style.$font-type-text;
         font-size: style.$font-size-text;
-        // margin: 0;
     }
 }
 
@@ -63,6 +60,5 @@
     p {
         font-family: style.$font-type-text;
         font-size: style.$font-size-text;
-        // margin: 0;    
     }
 }

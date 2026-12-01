@@ -5,7 +5,6 @@
     grid-template-columns: 1fr 2fr 1fr;
     align-items: center;
     padding: auto;
-    // border: 5px solid #4169E1;
     background: style.$color-primary-heather-forest;
 }
 
@@ -21,13 +20,10 @@
 
 .searchbar{
     display: flex;
-    // width: 100%;
     max-width: 400px;
     overflow: hidden;
     margin: auto;
-
     border: 1px solid style.$color-neutral-shiny-black;
-    // border-radius: 20px;
     background: style.$color-neutral-tech-white;
 }
 
@@ -35,8 +31,6 @@
     display: flex;
     width: 55px;
     cursor: pointer;
-    // :hover 
-
     border: 1px solid style.$color-primary-heather-forest;
     border-radius: 20px; //Rounds the edges
     background: style.$color-primary-lemon-grass-gray;
