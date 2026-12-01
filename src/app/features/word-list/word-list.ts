@@ -1,9 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
-import { WordService } from '../../services/words.service';
+import { Component, inject } from '@angular/core';
 import { WordCard } from '../word-card/word-card';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { WordDto } from '../../shared/models/backend-dtos.interface';
 import { PopupService } from '../../services/popup.service';
+import { WordStore } from '../../services/stores/word.store';
 
 @Component({
   imports: [WordCard],
@@ -12,12 +10,12 @@ import { PopupService } from '../../services/popup.service';
   templateUrl: './word-list.html',
 })
 export class WordList {
-  private readonly wordService = inject(WordService);
+  private store = inject(WordStore);
+  readonly words = this.store.words;
   
   popup = inject(PopupService);
 
-  readonly words = toSignal(
-    this.wordService.getAllWords(),
-    { initialValue: [] as WordDto[] }
-  )
+  ngOnInit(){
+    this.store.loadAllWords();
+  }
 }

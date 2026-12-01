@@ -1,12 +1,9 @@
-//TODO make comment
-/**
- * 
- */
 import { Injectable, signal } from '@angular/core';
-import { Observable, of, tap } from 'rxjs';
+import { Observable, of, tap, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { ApiService, ApiResponse } from './api.service';
 import { WordDto, CreateWordDto, UpdateWordDto, WordResponseDto } from '../shared/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -52,7 +49,7 @@ export class WordService {
    * @returns the word associated with the passed in name
    */
   getWordByName(name: string): Observable<WordDto[]> {
-      return this.apiService.get<WordDto[]>('words').pipe(
+      return this.apiService.get<WordDto[]>(`words/name/${name}`).pipe(
         map(response => response.data),
         catchError(error => {
           console.error('API call failed, using mock data:', error);
@@ -91,27 +88,12 @@ export class WordService {
    * @returns the updated word
    */
   updateWord(id: number, dto: UpdateWordDto): Observable<ApiResponse<WordResponseDto>> {
-      return this.apiService.put<WordResponseDto>(`words/${id})`, dto).pipe(
-          tap(result =>
-              this._words.update(list => 
-                  list.map(word => (word.id === id ? result.data : word))
-              )
-          )
-      );
-  }
-
-  /**
-   * MOCK: Delete when done.
-   * Words are created through the deck service.
-   */
-  createMockWord(dto: CreateWordDto): void {
-      const newWord: WordResponseDto = {
-          ...dto,
-
-          id: Date.now(),
-          dateAdded: new Date().toISOString()
-      };
-      this._words.update(list => [...list, newWord]);
+    return this.apiService.put<WordResponseDto>(`words/${id}`, dto).pipe(
+      catchError((error: HttpErrorResponse) => {
+        console.error(`updateWord failed: `, error);
+        return throwError(() => error);
+      })
+    );
   }
 
   /**
@@ -121,21 +103,20 @@ export class WordService {
     return [
       {
         wordId: 1,
-        word: "Gaiety",
+        word: "MOCK: Gaiety",
         origin: "Getting lunch with Sara 09/16",
         definition: "The state of being joyous, vivacious, or cheerful.",
         dateAdded: new Date('2023-01-01').toISOString(),
       },
       {
         wordId: 2,
-        word: "Harangue",
-        origin: null,
+        word: "MOCK: Harangue",
         definition: "A long, passionate, and vehement speech, especially one delivered before a public gathering.",
         dateAdded: new Date('2023-01-01').toISOString(),
       },
       {
         wordId: 3,
-        word: "Travail",
+        word: "MOCK: Travail",
         origin: "From book title",
         definition: "Pain, anguish or suffering resulting from mental or physical hardship.",
         dateAdded: new Date('2023-01-01').toISOString(),

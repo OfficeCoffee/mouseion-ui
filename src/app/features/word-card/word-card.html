@@ -1,3 +1,9 @@
-<div class="word-card">
+<div class="header-group">
   <h3>{{ word().word }}</h3>
+  <button type="button" aria-label="Delete Word" (click)="delete()" [disabled]="deleting()">
+    Delete
+  </button>
+  <button type="button" (click)="popup.open('view', word())">
+    View Word
+  </button>
 </div>
