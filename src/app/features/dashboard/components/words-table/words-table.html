@@ -1,15 +1,13 @@
 <div class="table-container">
 
     <div class="view-all-container">
-        <a href="http://localhost:4200/view-words-page">
-            <button class="view-all-button">
-                View All Words
-            </button>
-        </a>
+        <button class="view-all-button">
+            View All Words
+        </button>
     </div>
 
     <div class="words-list-container">
-        @for (word of wordSignal(); track $index){
+        @for (word of wordSignal(); track word.wordId){
             <div class="word-row">
                 <div class="word-column">
                     <p> {{ word.word ?? 'Untitled'}} </p>
@@ -27,6 +25,8 @@
                     +
                 </button>
             </div>
+        } @empty {
+            <p> No words found. </p>
         }
     </div> 
 

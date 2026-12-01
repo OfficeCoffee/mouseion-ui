@@ -18,6 +18,9 @@ export class ViewWordsResult implements OnInit {
   private readonly wordService = inject(WordService);
   readonly wordSignal = signal<WordDto[]>([]);
 
+  private searchbar = inject(Searchbar);
+  
+
   ngOnInit(): void {
     this.loadWords();
   }
@@ -25,8 +28,8 @@ export class ViewWordsResult implements OnInit {
   //wordToSearch string = new Searchbar().searchResults;
   private loadWords(): void{
     this.wordService
-    //.getAllWords()
-    .getWordByName(new Searchbar().searchResults)
+    //.getAllWords() new Searchbar().searchResult "Harangue"
+    .getWordByName(this.searchbar.searchResult)
     .pipe(takeUntilDestroyed(this.destroyRef))
     .subscribe({
       next: words => {

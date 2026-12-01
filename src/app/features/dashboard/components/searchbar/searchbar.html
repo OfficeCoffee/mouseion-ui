@@ -6,16 +6,22 @@
 
     <div class="searchbar">
         <input
+            #searchInput
             type="text"
             placeholder="Search"
         >
         <a href="http://localhost:4200/view-words-results">
             <button class="search-button"
-                onclick="temp"
+                (click)="search(searchInput.value)"
             >
-        Search
+            Search
         </button>
         </a>
+        <!-- <button class="search-button"
+            (click)="search(searchInput.value)"
+        >
+        Search
+        </button> -->
     </div> 
 
 </div>

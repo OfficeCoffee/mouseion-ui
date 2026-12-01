@@ -7,5 +7,8 @@ import { Component } from '@angular/core';
   templateUrl: './searchbar.html',
 })
 export class Searchbar {
-  searchResults: string = "Gaiety"; // Temp for testing
+  searchResult: string = "";
+  search(textInSearchbar: string) {
+    this.searchResult = textInSearchbar;
+  }
 }
