@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { WordDto } from '../../../../shared/models/backend-dtos.interface';
 import { WordService } from '../../../../services/words.service';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -18,6 +19,7 @@ import { WordService } from '../../../../services/words.service';
 })
 export class WordsTable {
   private readonly wordService = inject(WordService);
+  private router = inject(Router);
 
   readonly displayedColumns = [
     'word',
@@ -35,4 +37,8 @@ export class WordsTable {
     ),
     { initialValue: [] }
   );
+
+  viewAll(){
+    this.router.navigate(['/view-words-page']);
+  }
 }

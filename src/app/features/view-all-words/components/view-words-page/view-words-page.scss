@@ -1,5 +1,7 @@
+@use '../../../../../styles.scss' as style;
+
 .banner {
-    background-color: #578ccd;
+    background-color: style.$color-accent-deep-teal;
     height: 62px;
     display: flex;
     flex-direction: row;
@@ -19,6 +21,10 @@
     justify-content: center;
 }
 
-// div {
-//     column-count: 3;
-// }
+.background {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: style.$color-primary-lemon-grass-gray;
+}

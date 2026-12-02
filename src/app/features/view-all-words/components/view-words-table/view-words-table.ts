@@ -1,24 +1,38 @@
-import { Component, computed } from '@angular/core';
-import {MatListModule} from '@angular/material/list';
-import { DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
+import { WordDto } from '../../../../shared/models/backend-dtos.interface';
 import { WordService } from '../../../../services/words.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { WordDto } from '../../../../shared/models';
-import { WordStore } from '../../../../services/stores/word.store';
+
 
 @Component({
-  imports: [MatListModule],
+  imports: [
+    MatTableModule,
+    MatButtonModule
+  ],
   selector: 'app-view-words-table',
   styleUrl: './view-words-table.scss',
   templateUrl: './view-words-table.html',
 })
-export class ViewWordsTable implements OnInit {
-  private readonly destroyRef = inject(DestroyRef)
-  
-  private store = inject(WordStore);
-  readonly words = this.store.visibleWords;
+export class ViewWordsTable {
+  private readonly wordService = inject(WordService);
 
-  ngOnInit(): void {
-    this.store.loadAllWords();
-  }
+  readonly displayedColumns = [
+    'word',
+    'definition',
+    'origin',
+    'edit'
+  ];
+
+  readonly wordSignal = toSignal(
+    this.wordService.getAllWords().pipe(
+      catchError(err => {
+        console.error('Failed to load recent words:', err);
+        return of<WordDto[]>([]);
+      })
+    ),
+    { initialValue: [] }
+  );
 }
