@@ -5,6 +5,7 @@ import { WordService } from '../../../../services/words.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { WordDto } from '../../../../shared/models';
 import {Searchbar} from '../../../dashboard/components/searchbar/searchbar';
+import { WordStore } from '../../../../services/stores/word.store';
 
 @Component({
   imports: [MatListModule],
@@ -13,28 +14,12 @@ import {Searchbar} from '../../../dashboard/components/searchbar/searchbar';
   templateUrl: './view-words-result.html',
 })
 export class ViewWordsResult implements OnInit {
-
   private readonly destroyRef = inject(DestroyRef)
-  private readonly wordService = inject(WordService);
-  readonly wordSignal = signal<WordDto[]>([]);
-
-  private searchbar = inject(Searchbar);
   
+  private store = inject(WordStore);
+  readonly words = this.store.visibleWords;
 
   ngOnInit(): void {
-    this.loadWords();
-  }
-  //Searchbar.prototype.searchResults
-  //wordToSearch string = new Searchbar().searchResults;
-  private loadWords(): void{
-    this.wordService
-    //.getAllWords() new Searchbar().searchResult "Harangue"
-    .getWordByName(this.searchbar.searchResult)
-    .pipe(takeUntilDestroyed(this.destroyRef))
-    .subscribe({
-      next: words => {
-        this.wordSignal.set([...words]);
-      }
-    })
+    this.store.loadAllWords();
   }
 }

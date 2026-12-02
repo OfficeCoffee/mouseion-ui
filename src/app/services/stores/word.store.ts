@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from "@angular/core";
+import { computed, inject, Injectable, signal } from "@angular/core";
 import { WordService } from "../words.service";
 import { UpdateWordDto, WordDto } from "../../shared/models";
 import { tap } from "rxjs";
@@ -15,12 +15,33 @@ export class WordStore{
     private readonly _searchedWord = signal<WordDto[]>([]);
     readonly searchedWords = this._searchedWord.asReadonly();
 
+    private readonly _query = signal('');
+    //Displays either the search results or all words
+    readonly visibleWords = computed(() =>
+    this._query() ? this._searchedWord() : this.words()
+    );
+
     loadAllWords(){
         this.wordApi.getAllWords().subscribe(list => this._words.set(list));
     }
 
     loadSearchedWords(word: string){
-        this.wordApi.getWordByName(word).subscribe(list => this._searchedWord.set(list));
+        this._query.set(word);
+        if (!word) {
+            this._searchedWord.set([]);
+            return;
+        }
+
+        this.wordApi.getWordByName(word).subscribe({
+            next: list => {
+                console.log('hit 1: ', list);
+                this._searchedWord.set(list);
+            },
+            error: err => {
+                console.log('hit 2: ', err)
+                this._searchedWord.set([]);
+            }
+        });
     }
 
     updateWord(wordId: number, updateWordDto: UpdateWordDto) {

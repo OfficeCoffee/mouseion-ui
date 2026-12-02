@@ -1,6 +1,6 @@
 <div class="header-group">
   <h3>{{ word().word }}</h3>
-  <button type="button" aria-label="Delete Word" (click)="delete()" [disabled]="deleting()">
+  <button type="button" aria-label="Delete Word" (click)="onDeleteClick()" [disabled]="deleting()">
     Delete
   </button>
   <button type="button" (click)="popup.open('view', word())">
