@@ -7,28 +7,55 @@
     </div>
 
     <div class="words-list-container">
-        @for (word of wordSignal(); track word.wordId){
-            <div class="word-row">
-                <div class="word-column">
-                    <p> {{ word.word ?? 'Untitled'}} </p>
-                </div>
+        <table mat-table [dataSource]="wordSignal()">
+            <ng-container matColumnDef="word">
+                <th mat-header-cell *matHeaderCellDef>
+                    Word
+                </th>
+                <td mat-cell *matCellDef="let word">
+                    {{ word.word ?? 'Untitled' }}
+                </td>
+            </ng-container>
 
-                <div class="definition-column">
-                    <p> {{ word.definition ?? 'No definition'}} </p>
-                </div>
+            <ng-container matColumnDef="definition">
+                <th mat-header-cell *matHeaderCellDef>
+                    Definition
+                </th>
+                <td mat-cell *matCellDef="let word">
+                    {{ word.definition ?? 'No definition' }}
+                </td>
+            </ng-container>
 
-                <div class="origin-column">
-                    <p> {{ word.origin ?? 'No origin'}} </p>
-                </div>
+            <ng-container matColumnDef="origin">
+                <th mat-header-cell *matHeaderCellDef>
+                    Origin
+                </th>
+                <td mat-cell *matCellDef="let word">
+                    {{ word.origin ?? 'No origin' }}
+                </td>
+            </ng-container>
 
-                <button class="edit-button">
-                    +
-                </button>
-            </div>
-        } @empty {
-            <p> No words found. </p>
-        }
-    </div> 
+            <ng-container matColumnDef="edit">
+                <th mat-header-cell *matHeaderCellDef>
+                    Edit
+                </th>
+                <td mat-cell *matCellDef="let word">
+                    <button class="edit-button">
+                        +
+                    </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+            <tr *matNoDataRow>
+                <td [attr.colspan]="displayedColumns.length">
+                    No words found.
+                </td>
+            </tr>
+        </table>
+    </div>
 
     <div class="add-word-container">
         <button class="add-word-button">
