@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import {MatListModule} from '@angular/material/list';
 import { DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { WordService } from '../../../../services/words.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { WordDto } from '../../../../shared/models';
+import { WordStore } from '../../../../services/stores/word.store';
 
 @Component({
   imports: [MatListModule],
@@ -12,30 +13,12 @@ import { WordDto } from '../../../../shared/models';
   templateUrl: './view-words-table.html',
 })
 export class ViewWordsTable implements OnInit {
-list: any;
-
   private readonly destroyRef = inject(DestroyRef)
-  private readonly wordService = inject(WordService);
-  readonly wordSignal = signal<WordDto[]>([]);
+  
+  private store = inject(WordStore);
+  readonly words = this.store.visibleWords;
 
   ngOnInit(): void {
-    this.loadWords();
+    this.store.loadAllWords();
   }
-
-  private loadWords(): void{
-    this.wordService
-    .getAllWords()
-    //.getWordByName('Gaiety')
-    .pipe(takeUntilDestroyed(this.destroyRef))
-    .subscribe({
-      next: words => {
-        this.wordSignal.set([...words]);
-      }
-    })
-  }
-//modular list: 
-// Word (call for text from DB), 
-// Definition (call from DB), 
-// Modify(+) (naviagable link to edit word pop up), 
-// Delete (navigatable link to delete pop up)
 }
