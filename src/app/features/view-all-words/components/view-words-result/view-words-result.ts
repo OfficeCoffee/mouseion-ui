@@ -1,23 +1,28 @@
-import { Component } from '@angular/core';
-import {MatListModule} from '@angular/material/list';
-import { DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { WordService } from '../../../../services/words.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { WordDto } from '../../../../shared/models';
-import {Searchbar} from '../../../dashboard/components/searchbar/searchbar';
+import { Component, inject } from '@angular/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
 import { WordStore } from '../../../../services/stores/word.store';
 
 @Component({
-  imports: [MatListModule],
+  imports: [
+    MatTableModule,
+    MatButtonModule
+  ],  
   selector: 'app-view-words-result',
   styleUrl: './view-words-result.scss',
   templateUrl: './view-words-result.html',
 })
-export class ViewWordsResult implements OnInit {
-  private readonly destroyRef = inject(DestroyRef)
-  
+
+export class ViewWordsResult {  
   private store = inject(WordStore);
   readonly words = this.store.visibleWords;
+
+  readonly displayedColumns = [
+    'word',
+    'definition',
+    'origin',
+    'edit'
+  ];
 
   ngOnInit(): void {
     this.store.loadAllWords();

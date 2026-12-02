@@ -14,9 +14,18 @@ export const routes: Routes = [
         path: 'dashboard',
         component: Dashboard
     },
-    { path: 'popup/confirmation', component: ConfirmationPopup},
-    { path: 'popup/word', component: Popup},
-    { path: 'words', component: WordList },
+    { 
+        path: 'popup/confirmation', 
+        component: ConfirmationPopup
+    },
+    { 
+        path: 'popup/word', 
+        component: Popup
+    },
+    { 
+        path: 'words', 
+        component: WordList 
+    },
     {
         path: 'view-words-table',
         loadComponent: () => 
