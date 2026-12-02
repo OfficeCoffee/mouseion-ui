@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { WordStore } from '../../../../services/stores/word.store';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -7,8 +9,11 @@ import { Component } from '@angular/core';
   templateUrl: './searchbar.html',
 })
 export class Searchbar {
-  searchResult: string = "";
-  search(textInSearchbar: string) {
-    this.searchResult = textInSearchbar;
+  private store = inject(WordStore);
+  private router = inject(Router);
+
+  search(input: string){
+    this.store.loadSearchedWords(input.trim());
+    this.router.navigate(['/view-words-results']);
   }
 }
