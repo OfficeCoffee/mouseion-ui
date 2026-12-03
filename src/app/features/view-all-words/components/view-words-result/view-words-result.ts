@@ -25,6 +25,7 @@ export class ViewWordsResult {
   ];
 
   ngOnInit(): void {
+    this.store.clearSearch();
     this.store.loadAllWords();
   }
 }

@@ -57,4 +57,9 @@ export class WordStore{
             tap(() => this.loadAllWords())
         );
     }
+
+    clearSearch(): void {
+        this._query.set('');
+        this._searchedWord.set([]);
+    }
 }
