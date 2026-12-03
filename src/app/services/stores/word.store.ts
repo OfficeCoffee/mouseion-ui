@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from "@angular/core";
 import { WordService } from "../words.service";
 import { UpdateWordDto, WordDto } from "../../shared/models";
-import { tap } from "rxjs";
+import { catchError, of, tap } from "rxjs";
 import { DecksService } from "../decks.service";
 
 @Injectable({providedIn: 'root'})
@@ -14,6 +14,9 @@ export class WordStore{
 
     private readonly _searchedWord = signal<WordDto[]>([]);
     readonly searchedWords = this._searchedWord.asReadonly();
+
+    private readonly _recentWords = signal<WordDto[]>([]);
+    readonly recentWords = this._recentWords.asReadonly();
 
     private readonly _query = signal('');
     //Displays either the search results or all words
@@ -44,17 +47,51 @@ export class WordStore{
         });
     }
 
+    loadRecentWords() {
+        this.wordApi.getTenWordsByDate().pipe(
+            catchError(err => {
+            console.error('Failed to load recent words:', err);
+            return of<WordDto[]>([]);
+        })
+        ).subscribe(list => this._recentWords.set(list));
+    }
+
     updateWord(wordId: number, updateWordDto: UpdateWordDto) {
         return this.wordApi.updateWord(wordId, updateWordDto).pipe(
-            tap(() => this.loadAllWords())
+            tap(() => {
+                this.loadAllWords();
+                this.loadRecentWords();
+
+                if (this._query()) {
+                    this.loadSearchedWords(this._query());
+                }
+            })
         );
     }
 
     //TODO: This should be moved into a deck.store.ts
     //Leaving it here for now to prove delete works
-    deleteWordFromDeck(deckId: number, wordId: number){
+    deleteWordFromDeck(deckId: number, wordId: number) {
         return this.deckApi.deleteWordFromDeck(1, wordId).pipe(
-            tap(() => this.loadAllWords())
+            tap(() => {
+                this._recentWords.update(list => list.filter(w => w.wordId !== wordId));
+                this._words.update(list => list.filter(w => w.wordId !== wordId));
+                this._searchedWord.update(list => list.filter(w => w.wordId !== wordId));
+
+
+                this.loadAllWords();
+                this.loadRecentWords();
+
+                //Syncs with the backend so we don't get bugs :D!
+                if (this._query()) {
+                    this.loadSearchedWords(this._query());
+                }
+            })
         );
+    }
+
+    clearSearch(): void {
+        this._query.set('');
+        this._searchedWord.set([]);
     }
 }

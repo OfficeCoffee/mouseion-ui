@@ -22,7 +22,7 @@ export class DecksService {
   }
 
   getDeckById(deckId: number): Observable<DecksDto>{
-    return this.apiService.get<DecksDto>(`decks/id/{id}`).pipe(
+    return this.apiService.get<DecksDto>(`decks/id/${deckId}`).pipe(
         map(response => response.data),
         catchError((error: HttpErrorResponse) => {
             console.error(`getDeckById failed with id ${deckId}: `, error);
@@ -31,25 +31,13 @@ export class DecksService {
     );
   }
 
-  getDecksByName(deckName: string): Observable<DecksDto>{
-    return this.apiService.get<DecksDto>(`decks/name/{name}`).pipe(
-        map(response => response.data),
-        catchError((error: HttpErrorResponse) => {
-            console.error(`getDecksByName failed with name ${deckName}: `, error);
-            return throwError(() => error);
-        })
-    );
+  getDecksByName(deckName: string): Observable<DecksDto[]> {
+    return this.apiService.get<DecksDto[]>(`decks/name/${deckName}`).pipe(map(r => r.data));
   }
 
-  getWordsInDeck(deckId: number): Observable<WordInDeckDto[]>{
-    return this.apiService.get<WordInDeckDto[]>(`decks/{deckId}/words`).pipe(
-        map(response => response.data),
-        catchError((error: HttpErrorResponse) => {
-            console.error(`getWordsInDeck failed with deck id {deckId}: `, error);
-            return throwError(() => error);
-        })
-    );
-  }
+    getWordsInDeck(deckId: number): Observable<WordInDeckDto[]> {
+    return this.apiService.get<WordInDeckDto[]>(`decks/${deckId}/words`).pipe(map(r => r.data));
+    }
 
   createDeck(deck: DecksPutPostDto): Observable<DecksDto>{
     return this.apiService.post<DecksDto>(`decks/create`, deck).pipe(
@@ -71,18 +59,12 @@ export class DecksService {
     );
   }
 
-  updateDeck(deckId: number, deck: DecksPutPostDto): Observable<DecksDto> {
-    return this.apiService.post<DecksDto>(`decks/${deckId}`, deck).pipe(
-        map(response => response.data),
-        catchError((error: HttpErrorResponse) => {
-            console.error(`updateDeck failed: `, error);
-            return throwError(() => error);
-        })
-    );
-  }
+    updateDeck(deckId: number, deck: DecksPutPostDto): Observable<DecksDto> {
+        return this.apiService.put<DecksDto>(`decks/${deckId}`, deck).pipe(map(r => r.data));
+    }
 
   deleteDeck(deckId: number): Observable<void> {
-    return this.apiService.delete(`decks/delete/{deckId}`).pipe(
+    return this.apiService.delete(`decks/delete/${deckId}`).pipe(
         map(response => response.data),
         catchError((error: HttpErrorResponse) => {
             console.error(`deleteDeck failed with deck id ${deckId}`);

@@ -87,6 +87,12 @@ tr.mat-mdc-row:hover td{
     font-size: style.$font-size-heading-5;
 }
 
+// Delete button
+.delete-button{
+    cursor: pointer;
+    font-size: style.$font-size-heading-5;
+}
+
 // Add word section at the bottom
 .add-word-container{
     height: 30px;
