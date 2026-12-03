@@ -2,7 +2,7 @@ import { Component, inject, input, signal } from '@angular/core';
 import { WordDto, WordResponseDto } from '../../shared/models/backend-dtos.interface';
 import { WordStore } from '../../services/stores/word.store';
 import { PopupService } from '../../services/popup.service';
-import { ConfirmDialogData } from '../../confirm-popup.ts/confirm-popup.ts';
+import { ConfirmDialogData } from '../../confirm-popup.ts/confirm-popup';
 import { ConfirmDialogService } from '../../services/confirm-dialog.service';
 
 @Component({
