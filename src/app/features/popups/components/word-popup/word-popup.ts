@@ -78,6 +78,7 @@ export class Popup {
       next: () => {
         console.log("hit 2");
         this.store.loadAllWords();
+        this.store.loadRecentWords();
         this.popup.close();
       },
       error: () => this.saving.set(false),
