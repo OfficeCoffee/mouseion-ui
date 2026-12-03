@@ -6,12 +6,33 @@
 
     <div class="word-container">
         <div class="word"> 
-            <h3>Temp Word</h3>
+            <table mat-table [dataSource]="wordSignal()">
+                <ng-container matColumnDef="word">
+                
+                    <td mat-cell *matCellDef="let word">
+                        {{ word.word ?? 'Untitled' }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="origin">
+                
+                    <td mat-cell *matCellDef="let word">
+                        {{ word.origin ?? 'No origin' }}
+                    </td>
+                </ng-container>
+            </table>
+
             <p> Temp origin</p>
         </div>
 
         <div class="definition"> 
-            <p> Temp definition</p>
+            <table mat-table [dataSource]="wordSignal()">
+                <ng-container matColumnDef="definition">
+                    <td mat-cell *matCellDef="let word">
+                        {{ word.definition ?? 'No definition' }}
+                    </td>
+                </ng-container>
+            </table>
         </div>
     </div> 
 
