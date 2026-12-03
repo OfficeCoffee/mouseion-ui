@@ -5,10 +5,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, of } from 'rxjs';
 import { WordDto } from '../../../../shared/models/backend-dtos.interface';
 import { WordService } from '../../../../services/words.service';
-import { Router } from '@angular/router';
-
-
-
 
 @Component({
   imports: [MatTableModule, MatButtonModule],
@@ -16,9 +12,9 @@ import { Router } from '@angular/router';
   styleUrl: './word-of-the-day.scss',
   templateUrl: './word-of-the-day.html',
 })
+
 export class WordOfTheDay {
   private readonly wordService = inject(WordService);
-
 
   readonly wordSignal = toSignal(
     this.wordService.getRandomWord().pipe(
