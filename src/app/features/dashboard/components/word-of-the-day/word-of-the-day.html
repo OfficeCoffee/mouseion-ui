@@ -5,14 +5,19 @@
     </div>
 
     <div class="word-container">
-        <div class="word"> 
-            <h3>Temp Word</h3>
-            <p> Temp origin</p>
-        </div>
+        @for (word of wordSignal(); track word.wordId){
 
-        <div class="definition"> 
-            <p> Temp definition</p>
-        </div>
+            <div class="word"> 
+                <h3> {{ word.word ?? 'Untitled'}} </h3>
+                <p> {{ word.origin ?? 'No origin'}} </p>
+            </div>
+
+            <div class="definition"> 
+                <p> {{ word.definition ?? 'No definition'}} </p>
+            </div>
+        
+        }
+
     </div> 
 
 </div>

@@ -73,6 +73,20 @@ export class WordService {
   }
 
   /**
+   * GET /mouseion/words/recent
+   * @returns the ten most recently added words
+   */  
+  getRandomWord(): Observable<WordDto[]> {
+    return this.apiService.get<WordDto[]>('words/random').pipe(
+      map(response => response.data), // Backend DTOs are already in the correct format
+      catchError(error => {
+        console.error('API call failed, using mock data:', error);
+        return of(this.getMockWord());
+      })
+    );
+  }
+
+  /**
    * GET /mouseion/words
    * @returns all words in the deck id
    */
