@@ -54,6 +54,15 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Project Images
+
+![Dashboard.png](images/Dashboard.png)
+
+![ViewAllWords.png](images/ViewAllTable.png)
+
+
+By clicking the "View All Words" button, you can see a list of all words in the database.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
