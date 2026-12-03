@@ -34,7 +34,7 @@
                     Edit
                 </th>
                 <td mat-cell *matCellDef="let word">
-                    <button class="edit-button">
+                    <button type="button" (click)="popup.open('view', word)">
                         +
                     </button>
                 </td>
@@ -45,7 +45,7 @@
                     Delete
                 </th>
                 <td mat-cell *matCellDef="let word">
-                    <button class="delete-button">
+                    <button type="button" aria-label="Delete Word" (click)="onDeleteClick(word)" [disabled]="deleting()">
                         x
                     </button>
                 </td>
@@ -63,7 +63,7 @@
     </div>
 
     <div class="add-word-container">
-        <button class="add-word-button">
+        <button type="button" (click)="popup.open('add')">
             Add Word
         </button>
     </div>

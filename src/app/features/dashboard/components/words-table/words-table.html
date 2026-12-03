@@ -40,8 +40,8 @@
                     Edit
                 </th>
                 <td mat-cell *matCellDef="let word">
-                    <button class="edit-button">
-                        +
+                    <button type="button" (click)="popup.open('view', word)">
+                        x
                     </button>
                 </td>
             </ng-container>

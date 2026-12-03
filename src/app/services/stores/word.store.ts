@@ -61,6 +61,10 @@ export class WordStore{
             tap(() => {
                 this.loadAllWords();
                 this.loadRecentWords();
+
+                if (this._query()) {
+                    this.loadSearchedWords(this._query());
+                }
             })
         );
     }
@@ -71,8 +75,17 @@ export class WordStore{
         return this.deckApi.deleteWordFromDeck(1, wordId).pipe(
             tap(() => {
                 this._recentWords.update(list => list.filter(w => w.wordId !== wordId));
+                this._words.update(list => list.filter(w => w.wordId !== wordId));
+                this._searchedWord.update(list => list.filter(w => w.wordId !== wordId));
+
+
                 this.loadAllWords();
                 this.loadRecentWords();
+
+                //Syncs with the backend so we don't get bugs :D!
+                if (this._query()) {
+                    this.loadSearchedWords(this._query());
+                }
             })
         );
     }

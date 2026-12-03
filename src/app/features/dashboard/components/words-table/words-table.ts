@@ -27,7 +27,6 @@ export class WordsTable {
   private readonly wordService = inject(WordService);
   private router = inject(Router);
 
-  private confirmDialogService = inject(ConfirmDialogService);
   popup = inject(PopupService);
 
   readonly wordSignal = this.store.recentWords;
@@ -39,32 +38,8 @@ export class WordsTable {
     'edit'
   ];
 
-  deleting = signal(false);
-
   constructor() {
     this.store.loadRecentWords();
-  }
-
-  onDeleteClick(word: WordDto) {
-    const options: ConfirmDialogData = {
-      title: 'Delete word?',
-      message: `This will permanently delete ${word.word}.`,
-      confirmText: 'DELETE',
-      cancelText: 'CANCEL',
-    };
-
-    this.confirmDialogService.open(options);
-    this.confirmDialogService.confirmed().pipe(take(1)).subscribe(confirmed => {
-      if (!confirmed) return;
-
-      const mockDeckId = 1;
-      this.deleting.set(true);
-
-      this.store.deleteWordFromDeck(mockDeckId, word.wordId).subscribe({
-        next: () => this.deleting.set(false),
-        error: () => this.deleting.set(false),
-      });
-    });
   }
 
   viewAll() {
