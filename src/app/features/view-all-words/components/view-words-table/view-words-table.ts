@@ -23,7 +23,8 @@ export class ViewWordsTable {
     'word',
     'definition',
     'origin',
-    'edit'
+    'edit',
+    'delete'
   ];
 
   readonly wordSignal = toSignal(

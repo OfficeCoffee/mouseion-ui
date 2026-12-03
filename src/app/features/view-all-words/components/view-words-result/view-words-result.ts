@@ -21,7 +21,8 @@ export class ViewWordsResult {
     'word',
     'definition',
     'origin',
-    'edit'
+    'edit',
+    'delete'
   ];
 
   ngOnInit(): void {
