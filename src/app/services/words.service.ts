@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { Observable, of, tap, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { ApiService, ApiResponse } from './api.service';
-import { WordDto, CreateWordDto, UpdateWordDto, WordResponseDto } from '../shared/models';
+import { WordDto, UpdateWordDto, WordResponseDto } from '../shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Injectable({
@@ -95,7 +95,6 @@ export class WordService {
           tap(result => this._words.set(result.data))
       );
   }
-
 
   /**
    * PUT /mouseion/words/{id}

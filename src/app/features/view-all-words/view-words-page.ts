@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import {ViewWordsTable} from '../view-words-table/view-words-table';
+import {ViewWordsTable} from './components/view-words-table/view-words-table';
 
 @Component({
   imports: [MatButton, ViewWordsTable],
@@ -11,6 +11,5 @@ import {ViewWordsTable} from '../view-words-table/view-words-table';
 export class ViewWordsPage {
   searchTitle: string = "Results";
   viewTitle: string = "View All Words";
-
   routeTitle: boolean = false;
 }

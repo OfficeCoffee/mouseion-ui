@@ -9,7 +9,6 @@ import { HttpErrorResponse } from "@angular/common/http";
 })
 export class DecksService {
   constructor(private readonly apiService: ApiService){}
-  private readonly _decks = signal<DecksDto[]>([]);
 
   getAllDecks(): Observable<DecksDto[]>{
     return this.apiService.get<DecksDto[]>(`decks`).pipe(

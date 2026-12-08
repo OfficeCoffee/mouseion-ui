@@ -8,7 +8,7 @@
     border: 5px solid style.$color-accent-deep-teal;
     background: style.$color-primary-lemon-grass-gray;
     align-items: center;
-    border-radius: 20px; //Rounds the edges
+    border-radius: 20px;
 }
 
 .header{
@@ -28,28 +28,24 @@
     margin-top: 7px;
     border: 5px solid style.$color-accent-deep-teal;
     background: style.$color-accent-arctic-stone;
-    border-radius: 20px; //Rounds the edges
+    border-radius: 20px;
 }
 
 .word{
     display: grid;
     grid-template-rows: 1fr 1fr;
     padding: 15px;
-    // border: 2.5px solid #4169E1;
-    // background: #ADD8E6;
     align-items: center;
     justify-content: center;
-    border-radius: 20px; //Rounds the edges
+    border-radius: 20px;
     h3 {
         font-family: style.$font-type-heading-3;
         font-size: style.$font-size-heading-4;
         margin: 0;
     }
-
     p {
         font-family: style.$font-type-text;
         font-size: style.$font-size-text;
-        // margin: 0;
     }
 }
 

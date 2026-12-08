@@ -1,5 +1,5 @@
 /**
- * TypeScript interfaces that mirror the Java Spring Boot API (mr-fixit-service).
+ * TypeScript interfaces that mirror the Java Spring Boot API
  * Property names are camelCase to match JSON from the server.
  */
 
@@ -56,7 +56,7 @@ export type UpdateWordDto = CreateWordDto;
 
 export interface WordResponseDto extends CreateWordDto {
     id: number;
-    dateAdded: string; // ISO string?
+    dateAdded: string;
 }
 
 // --- WordsDeck -----------------------------------------

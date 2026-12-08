@@ -19,7 +19,6 @@ export class WordStore{
     readonly recentWords = this._recentWords.asReadonly();
 
     private readonly _query = signal('');
-    //Displays either the search results or all words
     readonly visibleWords = computed(() =>
     this._query() ? this._searchedWord() : this.words()
     );
@@ -69,8 +68,8 @@ export class WordStore{
         );
     }
 
-    //TODO: This should be moved into a deck.store.ts
     //Leaving it here for now to prove delete works
+    //This code could be used for developemnt in mult decks
     deleteWordFromDeck(deckId: number, wordId: number) {
         return this.deckApi.deleteWordFromDeck(1, wordId).pipe(
             tap(() => {

@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
-import { ConfirmDialogData, ConfirmPopup } from "../confirm-popup.ts/confirm-popup";
+import { ConfirmDialogData, ConfirmPopup } from "../features/popups/confirm-popup";
 import { map, Observable, take } from "rxjs";
 
 @Injectable({providedIn: 'root'})

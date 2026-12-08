@@ -5,7 +5,7 @@ import { WordStore } from '../../../../services/stores/word.store';
 import { PopupService } from '../../../../services/popup.service';
 import { ConfirmDialogService } from '../../../../services/confirm-dialog.service';
 import { WordDto } from '../../../../shared/models';
-import { ConfirmDialogData } from '../../../../confirm-popup.ts/confirm-popup';
+import { ConfirmDialogData } from '../../../popups/confirm-popup';
 import { take } from 'rxjs';
 
 @Component({

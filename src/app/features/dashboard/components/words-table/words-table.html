@@ -22,7 +22,7 @@
                     Definition
                 </th>
                 <td mat-cell *matCellDef="let word">
-                    {{ word.definition ?? 'No definition' }}
+                    {{ word.definition }}
                 </td>
             </ng-container>
 
@@ -31,7 +31,7 @@
                     Origin
                 </th>
                 <td mat-cell *matCellDef="let word">
-                    {{ word.origin ?? 'No origin' }}
+                    {{ word.origin }}
                 </td>
             </ng-container>
 
@@ -41,7 +41,7 @@
                 </th>
                 <td mat-cell *matCellDef="let word">
                     <button type="button" (click)="popup.open('view', word)">
-                        x
+                        +
                     </button>
                 </td>
             </ng-container>

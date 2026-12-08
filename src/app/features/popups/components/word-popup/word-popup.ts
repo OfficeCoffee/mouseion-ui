@@ -1,8 +1,6 @@
-import { Component, model, input, output, linkedSignal, computed, inject, effect, signal } from '@angular/core';
+import { Component, computed, inject, effect, signal } from '@angular/core';
 import { Mode, PopupService } from '../../../../services/popup.service';
-import { WordDto } from '../../../../shared/models/backend-dtos.interface';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { WordService } from '../../../../services/words.service';
 import { DecksService } from '../../../../services/decks.service';
 import { WordStore } from '../../../../services/stores/word.store';
 import { CdkDrag } from '@angular/cdk/drag-drop';
@@ -15,7 +13,6 @@ import { CdkDrag } from '@angular/cdk/drag-drop';
 })
 export class Popup {
   private popup = inject(PopupService);
-  private wordService = inject(WordService);
   private deckService = inject(DecksService);
   private store = inject(WordStore);
 
