@@ -4,7 +4,6 @@ import { WordDto } from "../shared/models/backend-dtos.interface";
 // Add: Words can be added
 // View: Words can be viewed, but not edited (have to press edit buton)
 // Edit: Words can be edited and then updated by pressing the save button.
-// TODO: This should probably be put into an enum class of some sorts in addition to the view table states
 export type Mode = 'add' | 'view' | 'update';
 
 @Injectable({ providedIn: 'root'})
